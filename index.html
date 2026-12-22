@@ -252,9 +252,11 @@
 
     .cost-chip {
       display: inline-block;
+      min-width: 22px;
+      text-align: center;
       font-weight: 600;
       font-size: 12.5px;
-      padding: 1px 8px;
+      padding: 1px 7px;
       border-radius: 999px;
       background: var(--surface-alt);
       border: 1px solid var(--border);
@@ -263,17 +265,25 @@
     .card-name-link {
       display: inline-flex;
       flex-direction: column;
-      line-height: 1.25;
+      line-height: 1.22;
       gap: 2px;
     }
-    .card-name-link .zh { font-weight: 700; }
+    .card-name-link .zh { font-weight: 700; white-space: nowrap; }
     .card-name-link .en {
       color: var(--text-muted);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 400;
     }
-    .col-type { white-space: nowrap; }
-    .col-brief { min-width: 180px; }
+    #cardTable .col-card,
+    #cardTable .col-cost,
+    #cardTable .col-type,
+    #cardTable .col-tier {
+      width: 1%;
+    }
+    #cardTable .col-card { padding-right: 4px; }
+    #cardTable .col-cost { padding-left: 4px; padding-right: 8px; }
+    #cardTable .col-type { white-space: nowrap; }
+    #cardTable .col-brief { min-width: 180px; }
 
     .tier-images {
       display: grid;
@@ -391,20 +401,25 @@
       .hero, section.panel { padding: 16px 12px; }
       .hero h1 { font-size: 21px; }
       table { font-size: 13px; }
-      th, td { padding: 6px 5px; }
-      th { font-size: 12px; }
-      .card-name-link { line-height: 1.2; gap: 1px; }
-      .card-name-link .zh { font-size: 13.5px; white-space: nowrap; }
-      .card-name-link .en { font-size: 11px; white-space: nowrap; }
-      .cost-chip { font-size: 11.5px; padding: 1px 5px; }
-      .tier { min-width: 22px; font-size: 11.5px; padding: 1px 6px; }
-      .col-type { white-space: normal; font-size: 12px; line-height: 1.25; min-width: 38px; }
-      .col-brief { min-width: 150px; font-size: 12.5px; line-height: 1.45; }
-    }
-    @media (max-width: 480px) {
       th, td { padding: 6px 4px; }
       th { font-size: 11.5px; }
-      .col-brief { min-width: 135px; }
+      #cardTable .col-card { padding-right: 2px; max-width: 74px; }
+      #cardTable .col-cost { padding-left: 2px; padding-right: 4px; }
+      #cardTable .col-tier { padding-left: 3px; padding-right: 3px; }
+      .card-name-link { line-height: 1.18; gap: 1px; }
+      .card-name-link .zh { font-size: 13px; white-space: nowrap; }
+      .card-name-link .en { font-size: 10.5px; line-height: 1.15; white-space: normal; }
+      .cost-chip { min-width: 20px; font-size: 11.5px; padding: 0 5px; }
+      .tier { min-width: 22px; font-size: 11.5px; padding: 1px 5px; }
+      #cardTable .col-type { white-space: normal; font-size: 11.5px; line-height: 1.2; min-width: 34px; }
+      #cardTable .col-brief { min-width: 145px; font-size: 12.5px; line-height: 1.45; }
+    }
+    @media (max-width: 480px) {
+      th, td { padding: 5px 3px; }
+      th { font-size: 11px; }
+      #cardTable .col-card { padding-right: 2px; max-width: 66px; }
+      #cardTable .col-cost { padding-left: 1px; padding-right: 4px; }
+      #cardTable .col-brief { min-width: 130px; }
     }
   </style>
 </head>
@@ -485,12 +500,12 @@
           <table id="cardTable">
             <thead>
               <tr>
-                <th>卡牌</th>
-                <th class="center">费用</th>
-                <th>类型</th>
-                <th class="center">Cosine</th>
-                <th class="center">Superkent</th>
-                <th>一句话核心定位</th>
+                <th class="col-card">卡牌</th>
+                <th class="center col-cost">费用</th>
+                <th class="col-type">类型</th>
+                <th class="center col-tier">Cosine</th>
+                <th class="center col-tier">Superkent</th>
+                <th class="col-brief">一句话核心定位</th>
               </tr>
             </thead>
             <tbody id="cardTableBody"></tbody>
@@ -884,16 +899,16 @@
       });
       tbody.innerHTML = filtered.map(c => `
         <tr>
-          <td>
+          <td class="col-card">
             <a class="card-name-link" href="#card-${c.id}">
               <span class="zh">${c.zh}</span>
               <span class="en">${c.en}</span>
             </a>
           </td>
-          <td class="center"><span class="cost-chip">${c.cost}费</span></td>
+          <td class="center col-cost"><span class="cost-chip">${c.cost}</span></td>
           <td class="col-type">${c.type}</td>
-          <td class="center"><span class="tier tier-${c.cosine}">${c.cosine}</span></td>
-          <td class="center"><span class="tier tier-${c.superkent}">${c.superkent}</span></td>
+          <td class="center col-tier"><span class="tier tier-${c.cosine}">${c.cosine}</span></td>
+          <td class="center col-tier"><span class="tier tier-${c.superkent}">${c.superkent}</span></td>
           <td class="col-brief">${c.brief}</td>
         </tr>
       `).join("") || `<tr><td colspan="6" class="center" style="color:var(--text-muted);padding:20px;">没有匹配的卡牌</td></tr>`;
