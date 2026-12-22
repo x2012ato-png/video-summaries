@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《皇舆争霸（Dominion）标准包第二版全卡牌介绍》完整文字总结</title>
+  <style>
+    :root {
+      --bg: #f8f9fb;
+      --surface: #ffffff;
+      --surface-alt: #f1f4f9;
+      --text: #1c2430;
+      --text-muted: #5a6578;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 16px rgba(15, 23, 42, 0.04);
+      --tier-s-bg: #fee2e2; --tier-s-fg: #b91c1c;
+      --tier-a-bg: #ffedd5; --tier-a-fg: #c2410c;
+      --tier-b-bg: #fef9c3; --tier-b-fg: #a16207;
+      --tier-c-bg: #e0f2fe; --tier-c-fg: #0369a1;
+      --tier-d-bg: #e2e8f0; --tier-d-fg: #475569;
+    }
+    [data-theme="dark"] {
+      --bg: #0f141c;
+      --surface: #171e29;
+      --surface-alt: #1f2937;
+      --text: #e6edf5;
+      --text-muted: #94a3b8;
+      --border: #2a3546;
+      --accent: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+      --tier-s-bg: rgba(239, 68, 68, 0.22); --tier-s-fg: #fca5a5;
+      --tier-a-bg: rgba(249, 115, 22, 0.22); --tier-a-fg: #fdba74;
+      --tier-b-bg: rgba(234, 179, 8, 0.2); --tier-b-fg: #fde047;
+      --tier-c-bg: rgba(14, 165, 233, 0.2); --tier-c-fg: #7dd3fc;
+      --tier-d-bg: rgba(148, 163, 184, 0.2); --tier-d-fg: #cbd5e1;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      font-size: 15.5px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--surface-alt);
+      padding: 0.12em 0.42em;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+    }
+    .layout {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 28px;
+      padding: 24px 20px 64px;
+    }
+    .sidebar {
+      position: sticky;
+      top: 20px;
+      align-self: start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 16px;
+      box-shadow: var(--shadow);
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+    }
+    .sidebar h3 {
+      margin: 0 0 10px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .toc { list-style: none; padding: 0; margin: 0; font-size: 14px; }
+    .toc li { margin: 4px 0; }
+    .toc a {
+      display: block;
+      padding: 4px 8px;
+      border-radius: 7px;
+      color: var(--text-muted);
+      transition: background 0.15s, color 0.15s;
+    }
+    .toc a:hover { background: var(--surface-alt); color: var(--text); text-decoration: none; }
+    .toc .sub { padding-left: 18px; font-size: 13px; }
+
+    .main { min-width: 0; }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 30px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 26px;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .btn:hover { border-color: var(--accent); text-decoration: none; }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { opacity: 0.92; color: #fff; }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .meta-box {
+      background: var(--surface-alt);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .meta-box strong { display: block; margin-bottom: 4px; font-size: 13.5px; }
+
+    .callout {
+      margin-top: 16px;
+      padding: 13px 16px;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      border-radius: 0 10px 10px 0;
+      font-size: 14px;
+    }
+
+    section.panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+    section.panel h2 {
+      margin: 0 0 16px;
+      font-size: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    section.panel h3 {
+      margin: 22px 0 12px;
+      font-size: 16.5px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+    .filters input, .filters select {
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 13.5px;
+    }
+    .filters input { flex: 1; min-width: 180px; }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background: var(--surface-alt);
+      font-weight: 600;
+      white-space: nowrap;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    tr:hover td { background: var(--surface-alt); }
+    .center { text-align: center; }
+
+    .tier {
+      display: inline-block;
+      min-width: 26px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .tier-S { background: var(--tier-s-bg); color: var(--tier-s-fg); }
+    .tier-A { background: var(--tier-a-bg); color: var(--tier-a-fg); }
+    .tier-B { background: var(--tier-b-bg); color: var(--tier-b-fg); }
+    .tier-C { background: var(--tier-c-bg); color: var(--tier-c-fg); }
+    .tier-D { background: var(--tier-d-bg); color: var(--tier-d-fg); }
+
+    .cost-chip {
+      display: inline-block;
+      font-weight: 600;
+      font-size: 12.5px;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .tier-images {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin: 14px 0 20px;
+    }
+    .tier-img-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .tier-img-card figcaption {
+      padding: 9px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .tier-img-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: zoom-in;
+    }
+
+    .card-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      background: var(--surface);
+      transition: border-color 0.15s;
+    }
+    .card-item:target {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .card-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+    }
+    .ts-link {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .card-item ul {
+      margin: 6px 0 0;
+      padding-left: 20px;
+    }
+    .card-item li { margin: 4px 0; }
+    .chapter-note {
+      background: var(--surface-alt);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 14px;
+      margin-bottom: 14px;
+      color: var(--text-muted);
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 92vh;
+      border-radius: 10px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+      padding: 12px 0 24px;
+    }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; padding: 14px 12px 48px; }
+      .sidebar { position: static; max-height: none; }
+      .hero, section.panel { padding: 18px 16px; }
+      .hero h1 { font-size: 21px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <h3>目录导航</h3>
+      <ul class="toc">
+        <li><a href="#overview">一、全 26 卡速查总表</a></li>
+        <li><a href="#tierlist">二、双主播 Tier List 对比</a></li>
+        <li><a href="#ch-intro" class="sub">章节 1：前言</a></li>
+        <li><a href="#ch-starter" class="sub">章节 2：新手局 10 张</a></li>
+        <li><a href="#ch-2cost" class="sub">章节 3：其余 2 费</a></li>
+        <li><a href="#ch-3cost" class="sub">章节 4：其余 3 费</a></li>
+        <li><a href="#ch-4cost" class="sub">章节 5：其余 4 费</a></li>
+        <li><a href="#ch-5cost" class="sub">章节 6：其余 5 费</a></li>
+        <li><a href="#ch-6cost" class="sub">章节 7：6 费</a></li>
+        <li><a href="#conclusion">四、整体总结与后续预告</a></li>
+      </ul>
+    </aside>
+
+    <main class="main">
+      <header class="hero">
+        <div class="badge-row">
+          <span class="pill">桌游 Dominion / 皇舆争霸</span>
+          <span class="pill">标准包第二版 · 26 张全卡</span>
+          <span class="pill">时长 86:38</span>
+        </div>
+        <h1>《皇舆争霸（Dominion）标准包第二版全卡牌介绍》完整文字总结</h1>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://www.bilibili.com/video/BV1sY411E7UW/" target="_blank" rel="noopener">▶ 打开 B 站原视频</a>
+          <a class="btn" href="./README.md" target="_blank" rel="noopener">📄 查看 Markdown 原文</a>
+          <button class="btn" id="themeToggle" type="button">🌓 切换深色/浅色</button>
+        </div>
+
+        <div class="meta-grid">
+          <div class="meta-box">
+            <strong>UP主与发布信息</strong>
+            Super_Courtyard（2022-04-10）· BV1sY411E7UW
+          </div>
+          <div class="meta-box">
+            <strong>Cosine（主讲 · 1v1 视角）</strong>
+            入坑约 6 年，dominion.online 上千局双人局经验，评价严谨、偏全扩竞技。
+          </div>
+          <div class="meta-box">
+            <strong>Superkent（搭档 · 多人局视角）</strong>
+            dominion.games 主打 3–4 人 PVP，评价更宽容、看重单卡上限与基础包体验。
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>评测前提：</strong>本视频不是规则教学，而是带有强烈个人主观色彩的卡牌强度与体验评测。评价主要立足于<strong>标准包（第二版）环境</strong>，并结合后续拓展包机制（如放逐 Exile、减费光环、Upgrade 等）及双人/多人局差异进行延伸。点击任意卡牌的时间戳可直接跳转至 B 站对应时间点。
+        </div>
+      </header>
+
+      <section class="panel" id="overview">
+        <h2>一、全 26 张卡牌速查总表</h2>
+        <div class="filters">
+          <input id="searchInput" type="search" placeholder="搜索卡牌中/英文名、关键词（如 攻击 / 移除 / 引擎）..." />
+          <select id="costFilter">
+            <option value="">全部费用</option>
+            <option value="2">2 费</option>
+            <option value="3">3 费</option>
+            <option value="4">4 费</option>
+            <option value="5">5 费</option>
+            <option value="6">6 费</option>
+          </select>
+          <select id="tierFilter">
+            <option value="">全部梯队（任一主播）</option>
+            <option value="S">S 级</option>
+            <option value="A">A 级</option>
+            <option value="B">B 级</option>
+            <option value="C">C 级</option>
+            <option value="D">D 级</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table id="cardTable">
+            <thead>
+              <tr>
+                <th>卡牌</th>
+                <th class="center">费用</th>
+                <th>类型</th>
+                <th class="center">Cosine</th>
+                <th class="center">Superkent</th>
+                <th>一句话核心定位</th>
+              </tr>
+            </thead>
+            <tbody id="cardTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel" id="tierlist">
+        <h2>二、两位主播的 Tier List 对比与核心分歧（74:48 – 83:50）</h2>
+        <p style="margin-top:0;color:var(--text-muted);">两位主讲人在互相完全没有串通的情况下独立排出了 26 张卡的榜单（点击图片可放大查看）。</p>
+
+        <div class="tier-images">
+          <figure class="tier-img-card">
+            <img src="./images/cosine_tierlist.png" alt="Cosine 的标准包第二版 Tier List" onclick="openLightbox(this.src)" />
+            <figcaption><span>Cosine 榜单（偏 1v1 / 竞技与体验）</span><span style="font-size:12px;color:var(--text-muted);">点击放大</span></figcaption>
+          </figure>
+          <figure class="tier-img-card">
+            <img src="./images/superkent_tierlist.png" alt="Superkent 的标准包第二版 Tier List" onclick="openLightbox(this.src)" />
+            <figcaption><span>Superkent 榜单（偏上限 / 宽容视角）</span><span style="font-size:12px;color:var(--text-muted);">点击放大</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="center" style="width:70px;">梯队</th>
+                <th>Cosine（按画面从左到右）</th>
+                <th>Superkent（按画面从左到右）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="center"><span class="tier tier-S">S</span></td>
+                <td>礼拜堂 (Chapel)、女巫 (Witch)</td>
+                <td>礼拜堂 (Chapel)、王座厅 (Throne Room)、实验室 (Laboratory)、庆典 (Festival)、图书馆 (Library)</td>
+              </tr>
+              <tr>
+                <td class="center"><span class="tier tier-A">A</span></td>
+                <td>艺术家 (Artisan)、实验室 (Laboratory)、王座厅 (Throne Room)、庆典 (Festival)、哨兵 (Sentry)、民兵 (Militia)</td>
+                <td>市集 (Market)、哨兵 (Sentry)、花园 (Gardens)、女巫 (Witch)、民兵 (Militia)、议事厅 (Council Room)</td>
+              </tr>
+              <tr>
+                <td class="center"><span class="tier tier-B">B</span></td>
+                <td>重建 (Remodel)、花园 (Gardens)、家臣 (Vassal)、铁匠铺 (Smithy)、村庄 (Village)、议事厅 (Council Room)、市集 (Market)、图书馆 (Library)</td>
+                <td>护城河 (Moat)、铁匠铺 (Smithy)、村庄 (Village)、地窖 (Cellar)、家臣 (Vassal)、工作室 (Workshop)、重建 (Remodel)、盗猎者 (Poacher)、矿坑 (Mine)、先锋 (Harbinger)</td>
+              </tr>
+              <tr>
+                <td class="center"><span class="tier tier-C">C</span></td>
+                <td>工作室 (Workshop)、商人 (Merchant)、先锋 (Harbinger)、护城河 (Moat)、盗猎者 (Poacher)、官员 (Bureaucrat)、地窖 (Cellar)</td>
+                <td>艺术家 (Artisan)、钱庄 (Moneylender)、商人 (Merchant)、官员 (Bureaucrat)</td>
+              </tr>
+              <tr>
+                <td class="center"><span class="tier tier-D">D</span></td>
+                <td>钱庄 (Moneylender)、矿坑 (Mine)、强盗 (Bandit)</td>
+                <td>强盗 (Bandit)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>最大共识与核心分歧</h3>
+        <ul>
+          <li><strong>一致认定的唯一真神</strong>：<strong>礼拜堂 (Chapel)</strong> 稳居两人 S 级首位，有它和没它完全是两种游戏体验。</li>
+          <li><strong>一致痛恨的垫底设计</strong>：<strong>强盗 (Bandit)</strong> 同居 D 级（Superkent 让它独享 D 级，Cosine 直言若有 F 级必放 F 级）。</li>
+          <li><strong>攻击牌的共同高评</strong>：两人一致高度评价 <strong>民兵 (Militia)</strong> 与 <strong>女巫 (Witch)</strong>，并感慨民兵的弃牌压制极其“流氓”——<strong>实战中很多时候宁愿吃一张诅咒，也不愿被弃掉两张关键手牌</strong>。</li>
+          <li><strong>分歧点 1 — 图书馆 (Library)</strong>（Superkent <span class="tier tier-S">S</span> vs Cosine <span class="tier tier-B">B</span>）：Cosine 认为它极度依赖其他牌配合、不够独立，不配 S 级；Superkent 则看重其极高上限与遇强则强的特性。</li>
+          <li><strong>分歧点 2 — 艺术家 (Artisan)</strong>（Cosine <span class="tier tier-A">A</span> vs Superkent <span class="tier tier-C">C</span>）：Cosine 认为能直接拿优质 5 费牌强度绝对值 A；Superkent 解释给 C 并非否定强度，而是觉得作为基础包唯一的 6 费行动牌，在机制新奇度与冲击力上未达预期（不像 7 费 King's Court 那样惊艳）。</li>
+          <li><strong>纠结点 — 实验室 (Laboratory)</strong>（Cosine <span class="tier tier-A">A</span> vs Superkent <span class="tier tier-S">S</span>）：Cosine 在 S 与 A 间纠结很久，最终因“无移除局表现会打折扣”而放在 A 级前列。</li>
+        </ul>
+      </section>
+
+      <section class="panel" id="details">
+        <h2>三、分章节逐卡详细评测</h2>
+
+        <h3 id="ch-intro">章节 1：前言（00:00 – 01:31）</h3>
+        <div class="chapter-note">
+          介绍本系列将长期更新 Dominion 全部拓展的卡牌评测、攻略与趣事；本期先从标准包（第二版）官方推荐的“新手局 10 张”讲起，再按费用依次讲完其余 16 张卡。
+        </div>
+
+        <h3 id="ch-starter">章节 2：新手局 10 张（01:32 – 26:13）</h3>
+        <div class="chapter-note">
+          <strong>整体简评（25:29）：</strong>Cosine 认为新手局这 10 张整体偏向平平无奇、上下限都比较稳妥（其中 <strong>重建 Remodel</strong> 上限较高，<strong>矿坑 Mine</strong> 上下限都偏低），选牌并非单纯把最简单的卡堆在一起，而是具有教学与搭配设计意义。
+        </div>
+        <div id="cards-starter"></div>
+
+        <h3 id="ch-2cost">章节 3：其余 2 费（26:13 – 30:08）</h3>
+        <div id="cards-2cost"></div>
+
+        <h3 id="ch-3cost">章节 4：其余 3 费（30:08 – 33:56）</h3>
+        <div id="cards-3cost"></div>
+
+        <h3 id="ch-4cost">章节 5：其余 4 费（33:56 – 49:56）</h3>
+        <div id="cards-4cost"></div>
+
+        <h3 id="ch-5cost">章节 6：其余 5 费（49:56 – 72:51）</h3>
+        <div id="cards-5cost"></div>
+
+        <h3 id="ch-6cost">章节 7：6 费（72:51 – 74:48）</h3>
+        <div id="cards-6cost"></div>
+      </section>
+
+      <section class="panel" id="conclusion">
+        <h2>四、标准包（第二版）整体总结与后续预告（83:50 – 86:39）</h2>
+        <ol>
+          <li><strong>版本平衡的巨大进步</strong>：早期第一版因平衡性欠佳，甚至盛行“无脑纯大钱流就能赢行动牌”的说法；经过第二版删改重做后，标准包整体平衡性已非常出色。</li>
+          <li><strong>极强的抗强度膨胀与耐玩度</strong>：不同于许多卡牌游戏早期卡因数值膨胀彻底退环境，Dominion 标准包第二版的绝大多数卡牌（如礼拜堂、王座厅、实验室等）即便直接混入当今的全扩环境依然毫不违和，且强度会随卡池变化动态起伏，体现了作者深厚的设计功力。</li>
+          <li><strong>后续频道预告</strong>：
+            <ul>
+              <li><strong>下一期正式内容</strong>：<code>Dominion 一扩 Intrigue（第二版）全卡牌</code> 介绍。</li>
+              <li><strong>后续挖坑专题</strong>：① 专门盘点第一版标准包与一扩中被删除的卡牌；② “移除（Trash）/烧牌流”专题攻略；③ Dominion 中的“完爆”现象探讨。</li>
+            </ul>
+          </li>
+        </ol>
+      </section>
+
+      <footer>
+        整理自 Bilibili 视频 <a href="https://www.bilibili.com/video/BV1sY411E7UW/" target="_blank" rel="noopener">BV1sY411E7UW</a>（Super_Courtyard） · 托管于 GitHub Pages
+      </footer>
+    </main>
+  </div>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="放大预览" />
+  </div>
+
+  <script>
+    const VIDEO_BASE = "https://www.bilibili.com/video/BV1sY411E7UW/?t=";
+    const CARDS = [
+      {
+        id: "cellar", group: "starter", zh: "地窖", en: "Cellar", cost: 2, type: "行动",
+        cosine: "C", superkent: "B", ts: "01:31", sec: 91,
+        brief: "抽牌流滤牌工具，极怕弃牌攻击，遇弃牌攻击直接丢它",
+        points: [
+          "<strong>效果：</strong><code>+1 Action</code>；弃置任意张手牌并抽等量牌（类似三国杀“制衡”）。",
+          "<strong>评价：</strong>适合手牌充裕的抽牌流用来滤掉卡手分牌；<strong>非常怕弃牌攻击</strong>（手牌被打到 3 张时作用极低）。",
+          "<strong>实战技巧：</strong>被弃牌攻击时直接弃掉地窖；在后续含放逐（Exile）等处理分牌机制的拓展中地位会下降。"
+        ]
+      },
+      {
+        id: "moat", group: "starter", zh: "护城河", en: "Moat", cost: 2, type: "行动-反应",
+        cosine: "C", superkent: "B", ts: "03:29", sec: 209,
+        brief: "无攻击局几乎是废牌；3–4人局防御价值显著高于 1v1",
+        points: [
+          "<strong>效果：</strong><code>+2 Cards</code>；回合外展示手牌中的此卡可免疫其他玩家的攻击（不消耗，一轮内可多次抵挡）。",
+          "<strong>评价：</strong>不带加行动的 <code>+2 Cards</code> 远不值 2 费，无攻击牌的对局基本是废品。切忌无脑囤护城河导致经济停滞；Cosine 指出反制攻击的手段很多，常常可以放弃防御。Superkent 补充其在 <strong>3–4 人多攻击局</strong> 价值高于 1v1。"
+        ]
+      },
+      {
+        id: "merchant", group: "starter", zh: "商人", en: "Merchant", cost: 3, type: "行动",
+        cosine: "C", superkent: "C", ts: "05:39", sec: 339,
+        brief: "纯行动流小甜头，较看脸，全扩环境下受限于银币地位",
+        points: [
+          "<strong>效果：</strong><code>+1 Card, +1 Action</code>；本回合<strong>第一次</strong>打出银币（Silver）时 <code>+$1</code>。",
+          "<strong>评价：</strong>平平无奇但值 3 费，触发配合时可达 4–4.5 费价值，适合精简后的纯行动流。缺点是看脸且每回合只触发一次；此外在后期拓展中银币本身偏鸡肋甚至有副作用，为它买太多银币得不偿失。"
+        ]
+      },
+      {
+        id: "village", group: "starter", zh: "村庄", en: "Village", cost: 3, type: "行动",
+        cosine: "B", superkent: "B", ts: "07:19", sec: 439,
+        brief: "3 费模型标杆、引擎核心，但切忌 3/4 开局直接买",
+        points: [
+          "<strong>效果：</strong><code>+1 Card, +2 Actions</code>。",
+          "<strong>评价：</strong>最经典的净加行动卡，也是 <strong>3 费乃至 4 费卡的设计标杆</strong>（很多 4 费牌都是在其基础上加附加效果）。行动流/抽牌引擎中多多益善，但自身无实质经济或买牌收益。",
+          "<strong>新手大忌：</strong><strong>切忌 3/4 开局直接用 3 块钱买村庄！</strong> 前 3–5 回合最看重经济发育，开局买村庄没有行动牌可连，远不如直接买银币帮第 3 回合上 5 费。"
+        ]
+      },
+      {
+        id: "workshop", group: "starter", zh: "工作室", en: "Workshop", cost: 3, type: "行动",
+        cosine: "C", superkent: "B", ts: "10:25", sec: 625,
+        brief: "经典白嫖牌，缺 +Buy 局可开局入，上限受制于 4 费卡池",
+        points: [
+          "<strong>效果：</strong>获得（Gain）一张价格不超过 <code>4 费</code> 的牌。",
+          "<strong>评价：</strong>经典白嫖卡，<strong>3/4 开局可以买</strong>，尤其在缺乏 <code>+Buy</code> 且存在多多益善的 4 费卡时很值钱。缺点是吃行动点、无经济增益，且 4 费卡池整体上限远不如 5 费；若有拓展减费光环（如 Highway）让它能嫖 5 费牌，强度会质变。"
+        ]
+      },
+      {
+        id: "militia", group: "starter", zh: "民兵", en: "Militia", cost: 4, type: "行动-攻击",
+        cosine: "A", superkent: "A", ts: "12:07", sec: 727,
+        brief: "3/4 开局几乎必买的流氓攻击牌，有移除局中期压制极强",
+        points: [
+          "<strong>效果：</strong><code>+$2</code>；其他玩家将手牌弃至 3 张。",
+          "<strong>评价：</strong><strong>3/4 开局几乎必买</strong>的经典强力早期攻击牌，极易打乱节奏。在<strong>有移除（Trash）的局里中期强度更高</strong>（对手满手高质量好牌被迫弃掉两张非常痛）。缺点是吃行动点、自身收益仅 <code>+$2</code>；少数针对弃牌的局或对手正愁满手庄园弃不掉时，反而可能“造福对手”。多人局可同时压制 3 人。"
+        ]
+      },
+      {
+        id: "remodel", group: "starter", zh: "重建", en: "Remodel", cost: 4, type: "行动",
+        cosine: "B", superkent: "B", ts: "15:05", sec: 905,
+        brief: "“真香”牌：前期移庄园、后期移金冲省，中期较易卡手",
+        points: [
+          "<strong>效果：</strong>移除一张手牌，获得一张价格最多比被移除牌高 <code>2 费</code> 的牌。",
+          "<strong>评价：</strong>Cosine 直言“真香”，Superkent 称其“后期创造奇迹”。前期移庄园换 3–4 费卡，<strong>后期移金币（6 费）直抢行省（8 费）冲分</strong>，在无 <code>+Buy</code> 局也相当于变相拿牌。",
+          "<strong>痛点与误区：</strong>不适合移铜币（换 2 费太弱）；中期缺乏合适移除目标时很尴尬且吃行动；“多囤重建一路从铜币升级到行省”的套路速度太慢，实战不可行。"
+        ]
+      },
+      {
+        id: "smithy", group: "starter", zh: "铁匠铺", en: "Smithy", cost: 4, type: "行动",
+        cosine: "B", superkent: "B", ts: "17:47", sec: 1067,
+        brief: "简单粗暴的经典抽牌，金钱流带 2 张，配加行动牌极强",
+        points: [
+          "<strong>效果：</strong><code>+3 Cards</code>。",
+          "<strong>评价：</strong>最简单粗暴的经典抽牌，Cosine 推新必讲第一卡。纯金钱流（Big Money）带 <strong>2–3 张</strong> 极稳；配村庄等加行动牌强度爆炸。缺点是终结技吃行动，易把摸上来的行动牌卡死。两位主播顺带科普了费用模型：无负面的 <code>+3 Cards, +1 Action</code> 起码值 <strong>7 费</strong>（对比拓展 5 费牌马厩 Stables 因需弃财宝而局限很大）。"
+        ]
+      },
+      {
+        id: "market", group: "starter", zh: "市集", en: "Market", cost: 5, type: "行动",
+        cosine: "B", superkent: "A", ts: "20:13", sec: 1213,
+        brief: "万金油，核心价值是不亏行动的 +1 Buy，买 1–2 张最佳",
+        points: [
+          "<strong>效果：</strong><code>+1 Card, +1 Action, +1 Buy, +$1</code>。",
+          "<strong>评价：</strong>真正万金油，最大卖点是<strong>不消耗行动也不亏手牌的 <code>+1 Buy</code></strong>（一局有无 <code>+Buy</code> 的体验差距甚至大于有无移除）。",
+          "<strong>数量建议：</strong>拿 <strong>1–2 张</strong> 非常舒服；从模型上看 <code>+1牌 +1行动 +$1</code> 只值约 4.5 费，若一回合连打五六张导致 <code>+Buy</code> 溢出，后续几张就不值 5 费了。"
+        ]
+      },
+      {
+        id: "mine", group: "starter", zh: "矿坑", en: "Mine", cost: 5, type: "行动",
+        cosine: "D", superkent: "B", ts: "22:31", sec: 1351,
+        brief: "基础包偏弱 5 费，升级太慢且不压缩牌库，仅 5/2 开局可拿 1 张",
+        points: [
+          "<strong>效果：</strong>移除手牌一张钱币，获得一张价格最多高 <code>3 费</code> 的钱币并直接加入手牌。",
+          "<strong>评价：</strong>基础包环境下“有点垃圾”，但降到 4 费又太超模，属于尴尬价位。痛点在于<strong>升级太慢、吃行动、不压缩牌库总张数</strong>，且后期无法像重建那样移金冲分。仅在 <strong>5/2 开局</strong> 拿 <strong>1 张</strong> 或配合 <strong>王座厅（一回合铜变金）</strong> 时勉强可用，<strong>中期以后绝不要再买</strong>。"
+        ]
+      },
+      {
+        id: "chapel", group: "2cost", zh: "礼拜堂", en: "Chapel", cost: 2, type: "行动",
+        cosine: "S", superkent: "S", ts: "26:13", sec: 1573,
+        brief: "永远的神（尤其 1v1），精简初始废牌带来指数级增长",
+        points: [
+          "<strong>效果：</strong>移除（Trash）最多 4 张手牌。",
+          "<strong>评价：</strong><strong>“神牌”、“永远的神”</strong>，在所有 2 费卡票选中稳居第一，实际价值起码 4 费。",
+          "<strong>核心原理与新手误区：</strong>新手常觉得打出它等于空过回合（类似三国杀曹仁翻面），但庄园本质是加分的大号诅咒，铜币约等于被完爆的 <code>+1 Action, +$1</code>；花前期两回合清光初始废牌后，牌库质量与 Combo 频率呈<strong>指数级增长</strong>。",
+          "<strong>注意事项：</strong>前期拖节奏怕对手早出攻击牌；<strong>切忌把铜币烧太干净导致没钱买牌</strong>；中后期自身会变废牌但完全瑕不掩瑜。1v1 双人局最强，3–4 人快节奏局发挥略弱于双人局。"
+        ]
+      },
+      {
+        id: "harbinger", group: "3cost", zh: "先锋", en: "Harbinger", cost: 3, type: "行动",
+        cosine: "C", superkent: "B", ts: "30:08", sec: 1808,
+        brief: "戏称“哈尔滨人”，弃牌堆常空极看脸，下限低难找联动",
+        points: [
+          "<strong>效果：</strong><code>+1 Card, +1 Action</code>；查看弃牌堆，选一张置于牌堆顶。",
+          "<strong>评价：</strong>UP 主按谐音戏称“哈尔滨人”。上限不高、下限极低——约 <strong>60%–70%</strong> 的时候打出时弃牌堆是空的，或里面只有被民兵打弃的铜币庄园，退化为极廉价的白板过牌。基础包里几乎只有配合 <strong>家臣 (Vassal)</strong> 控顶这一种联动。"
+        ]
+      },
+      {
+        id: "vassal", group: "3cost", zh: "家臣", en: "Vassal", cost: 3, type: "行动",
+        cosine: "B", superkent: "B", ts: "32:16", sec: 1936,
+        brief: "无移除局纯赌狗；高移除/观星控顶局化身稳定白嫖强卡",
+        points: [
+          "<strong>效果：</strong><code>+$2</code>；弃置牌堆顶一张牌，若为行动牌则可立即打出（不耗行动点）。",
+          "<strong>评价：</strong><strong>上限高、下限也低</strong>。在无移除或充满诅咒的局里就是纯赌狗牌，甚至不如 3 费银币（既耗行动还可能把牌堆顶金币弃掉）；但在<strong>强移除局</strong>（清光非行动牌）或<strong>观星/控顶局</strong>（配先锋、哨兵）中能稳定白嫖行动牌甚至续上村庄，非常强力。"
+        ]
+      },
+      {
+        id: "bureaucrat", group: "4cost", zh: "官员", en: "Bureaucrat", cost: 4, type: "行动-攻击",
+        cosine: "C", superkent: "C", ts: "33:56", sec: 2036,
+        brief: "基础包最弱攻击牌，塞银币拖节奏且易落空，甚至帮对手倒忙",
+        points: [
+          "<strong>效果：</strong>获得一张银币放牌堆顶；其他玩家将手牌中一张分数牌放牌堆顶（没有则展示手牌）。",
+          "<strong>评价：</strong><strong>基础包最弱攻击牌，没有之一</strong>，浑身都是缺点：不断往牌堆顶塞平庸银币严重稀释牌库、拖慢洗牌（导致自己都很难每回合循环打出它）；对手一旦移光初期庄园，中期基本沦为白板；在拓展局甚至可能帮对手把分牌放到牌堆顶配合 Lookout（瞭望台）移除，产生负收益。"
+        ]
+      },
+      {
+        id: "gardens", group: "4cost", zh: "花园", en: "Gardens", cost: 4, type: "分数",
+        cosine: "B", superkent: "A", ts: "37:13", sec: 2233,
+        brief: "极其成功的“乘法”设计，催生三堆空“花园流”，多人局更强",
+        points: [
+          "<strong>效果：</strong>结束时牌库每满 10 张牌，每张花园值 1 分。",
+          "<strong>评价：</strong><strong>极具创意的“乘法”级神设计</strong>，在标准包就打破了“精简→抢省”的单一胜利模式，催生了靠 <code>+Buy</code> 与白嫖拿牌疯狂堆牌库厚度、冲<strong>三堆买空</strong>结束游戏的“花园流”。",
+          "<strong>拐点与实战：</strong>牌库达 30 张时 4 费 3 分性价比已超 5 费公国且不伤自身体系；但若场上<strong>无 <code>+Buy</code> 且无白嫖拿牌卡则基本别买</strong>（顶多末期 4 块钱凑分补 1–2 张）。<strong>3–4 人局强度远高于 1v1</strong>（更易促成三堆空），线上 PVP 必须尽早识别对手走花园流的意图，否则中期“上高速”后无法阻挡。"
+        ]
+      },
+      {
+        id: "moneylender", group: "4cost", zh: "钱庄", en: "Moneylender", cost: 4, type: "行动",
+        cosine: "D", superkent: "C", ts: "42:11", sec: 2531,
+        brief: "3/4 开局常见过渡卡，最多买 1 张，铜币删光后彻底报废",
+        points: [
+          "<strong>效果：</strong>可移除手牌中一张铜币并 <code>+$3</code>（净赚 <code>+$2</code>）。",
+          "<strong>评价：</strong><strong>3/4 开局几乎必买</strong>的早期删铜币兼经济过渡牌，下限稳但上限低。致命缺点是只能移铜币，铜币清光后彻底沦为废牌，<strong>最多只买 1 张</strong>（分享了新手连买 3 张把铜币删光、后期被迫买铜币的踩坑笑话）。若场上有更好移除牌就不必买；中后期急需配合 <strong>重建 (Remodel)</strong> 或拓展牌 <strong>Upgrade</strong> 将其“退役转化”。"
+        ]
+      },
+      {
+        id: "poacher", group: "4cost", zh: "盗猎者", en: "Poacher", cost: 4, type: "行动",
+        cosine: "C", superkent: "B", ts: "44:57", sec: 2697,
+        brief: "前期极稳的 4.5 费模型，一旦空堆强度暴跌，最多买 2 张",
+        points: [
+          "<strong>效果：</strong><code>+1 Card, +1 Action, +$1</code>；供应堆每空 1 堆须弃 1 张手牌。",
+          "<strong>评价：</strong>偏弱的 4 费早期过渡牌。<strong>无空堆时是极稳的 4.5 费模型</strong>，适合前期凑 5–6 费买核心大牌；但<strong>一旦出现空堆强度断崖式跌至最多值 3 费</strong>（无净过牌却强制弃手牌，极伤运转，也极易被对手主动买空一堆反制）。绝非多多益善，前期最多买 <strong>2 张</strong>。"
+        ]
+      },
+      {
+        id: "throne-room", group: "4cost", zh: "王座厅", en: "Throne Room", cost: 4, type: "行动",
+        cosine: "A", superkent: "S", ts: "47:37", sec: 2857,
+        brief: "永不过时的“放大器”，可二叉树套娃叠打，但怕鬼抽需控数量",
+        points: [
+          "<strong>效果：</strong>选择手牌中一张行动牌执行两次。",
+          "<strong>评价：</strong><strong>永不过时的“放大器（Amplifier）”</strong>，随拓展新卡变强而水涨船高，设计极其成功且平衡。不仅省行动点，还能<strong>王座叠王座形成“二叉树”套娃爆发</strong>（单回合买出 3–4 张行省）。缺点是容易鬼抽（满手钱/分牌打了个寂寞），行动牌密度不够时切忌买太多。"
+        ]
+      },
+      {
+        id: "bandit", group: "5cost", zh: "强盗", en: "Bandit", cost: 5, type: "行动-攻击",
+        cosine: "D", superkent: "D", ts: "49:56", sec: 2996,
+        brief: "强度合格但设计极其失败：互砸金币拖入“拖拉机时代”",
+        points: [
+          "<strong>效果：</strong>获得一张金币；其他玩家翻牌堆顶 2 张，移除其中一张非铜币的钱币，其余弃置。",
+          "<strong>评价：</strong>强度合格，但被两位主播“一生黑”、直接拉入网战 Ban List，批为<strong>“失败的设计”</strong>。不仅当回合无收益、吃行动、难以与任何牌形成联动，更滑稽的是<strong>无护城河时只能靠自己也买强盗来反制</strong>——结果双方互砸金币、耗空金币堆，把整局拖入只能打铜币的“拖拉机时代”，与让游戏进入“高速时代”的王座厅正好相反。"
+        ]
+      },
+      {
+        id: "council-room", group: "5cost", zh: "议事厅", en: "Council Room", cost: 5, type: "行动",
+        cosine: "B", superkent: "A", ts: "53:49", sec: 3229,
+        brief: "强盗的反面，正面值 6 费；配民兵白嫖极贱，提升全场体验",
+        points: [
+          "<strong>效果：</strong><code>+4 Cards, +1 Buy</code>；其他所有玩家各抽 1 张牌。",
+          "<strong>评价：</strong>抛开负面效果单卡值 6 费，正面远超铁匠铺（多了关键的 <code>+1 Buy</code>）。缺点是吃行动且容易白送对手一张类似实验室的抽牌福利。",
+          "<strong>经典 Combo：</strong>配加行动牌 + <strong>民兵 (Militia)</strong>——自己狂过牌后打民兵把对手刚摸的牌全逼弃到 3 张（UP 主笑称“非常贱”）；配王座厅或在引擎丰富的拓展局中更是能单回合抽空牌库。体验上是强盗的反面，全场都很爽。"
+        ]
+      },
+      {
+        id: "festival", group: "5cost", zh: "庆典", en: "Festival", cost: 5, type: "行动",
+        cosine: "A", superkent: "S", ts: "56:37", sec: 3397,
+        brief: "三合一引擎启动器（+行动/+购买/+钱），极大提升对局爽感",
+        points: [
+          "<strong>效果：</strong><code>+2 Actions, +1 Buy, +$2</code>。",
+          "<strong>评价：</strong>简单粗暴的强力万金油与<strong>极佳的引擎启动器</strong>，一张牌同时解决行动、购买与经济三大痛点，让对局体验直线上升（配铁匠铺或图书馆就能丝滑运转）。唯一缺点是自身不抽牌，单打仅相当于略强于银币；但作为 5 费牌已达模型极致（再带抽牌就超模到需要像 Grand Market 那样加购买限制了）。"
+        ]
+      },
+      {
+        id: "laboratory", group: "5cost", zh: "实验室", en: "Laboratory", cost: 5, type: "行动",
+        cosine: "A", superkent: "S", ts: "60:19", sec: 3619,
+        brief: "5 费强度标杆，“无中生有 yyds”，自成 Combo 且永不过时",
+        points: [
+          "<strong>效果：</strong><code>+2 Cards, +1 Action</code>。",
+          "<strong>评价：</strong><strong>“无中生有，yyds”</strong>，整个游戏 <strong>5 费牌的强度标杆</strong>，永不过时，绝大多数局都是<strong>多多益善</strong>。既能自连不断档，又能大幅加快洗牌循环；无负面地给它加任何收益都会突破 5 费模型。唯一短板是完全没有移除手段的对局里容易抽一堆废牌，强度略打折扣。"
+        ]
+      },
+      {
+        id: "library", group: "5cost", zh: "图书馆", en: "Library", cost: 5, type: "行动",
+        cosine: "B", superkent: "S", ts: "63:26", sec: 3806,
+        brief: "自成流派的 Combo 牌，反制弃牌攻击，配庆典为经典 5 费引擎",
+        points: [
+          "<strong>效果：</strong>抽牌直至手牌达 7 张，期间抽到的行动牌可选择跳过并在抽完后弃置。",
+          "<strong>评价：</strong>自成流派的 Combo 牌，<strong>上限极高、下限也低</strong>。与常规无限叠手牌的摸牌流（包括实验室）不兼容，无加行动局仅相当于大号铁匠铺；但极擅长<strong>反制甚至利用民兵等弃牌攻击</strong>（借对手弃掉卡手庄园，轮到自己打图书馆直接补满 7 张）。",
+          "<strong>经典 5 费引擎：</strong><strong>庆典 (Festival) + 图书馆 (Library)</strong>——连打多张庆典倾空手牌攒满行动/钱/买，再打图书馆瞬间补满 7 张继续连动。"
+        ]
+      },
+      {
+        id: "sentry", group: "5cost", zh: "哨兵", en: "Sentry", cost: 5, type: "行动",
+        cosine: "A", superkent: "A", ts: "66:02", sec: 3962,
+        brief: "首次 5 费最佳选择之一，无损移牌堆顶兼观星，但移手牌看脸",
+        points: [
+          "<strong>效果：</strong><code>+1 Card, +1 Action</code>；看牌堆顶 2 张，可任意移除、弃置或按任意顺序放回牌堆顶。",
+          "<strong>评价：</strong>非常万金油的观星牌，<strong>首次达到 5 费时的最佳选择之一</strong>。最大亮点是<strong>移除牌堆顶不消耗当回合手牌与购买力</strong>，且观星带来控顶信息差（可精准配合家臣 Vassal）。缺点是<strong>无法移除手牌中的废牌、极看脸</strong>（常和诅咒一起摸上手，或先抽 1 张把想删的废牌摸进了手里），因此戏称“哨兵最好的配合是其他稳定移除手牌的牌”。"
+        ]
+      },
+      {
+        id: "witch", group: "5cost", zh: "女巫", en: "Witch", cost: 5, type: "行动-攻击",
+        cosine: "S", superkent: "A", ts: "68:24", sec: 4104,
+        brief: "基础包最强攻击牌，首 5 费几乎必买（即便有移除也值得抢）",
+        points: [
+          "<strong>效果：</strong><code>+2 Cards</code>；其他所有玩家各获得一张诅咒（Curse，-1 分）。",
+          "<strong>评价：</strong>基础包唯一发诅咒卡、<strong>最强攻击牌</strong>。诅咒扣 1 分事小，污染对手牌库才是致命打击。缺点是吃行动，<strong>诅咒发空后价值跌破 2 费</strong>。",
+          "<strong>关键实战结论：</strong><strong>首次 5 费几乎必买——即使场上有稳定移除牌（如礼拜堂或带 <code>+Action</code> 的手牌移除）依然值得抢！</strong> 因为它能逼迫对手花经济买移除、打乱对手节奏与牌序。此外有女巫的局诅咒堆极快发空，极易触发<strong>三堆空结束游戏</strong>，整体策略应倾向 <strong>Rush（抢节奏速结）</strong>。"
+        ]
+      },
+      {
+        id: "artisan", group: "6cost", zh: "艺术家", en: "Artisan", cost: 6, type: "行动",
+        cosine: "A", superkent: "C", ts: "72:51", sec: 4371,
+        brief: "行动够时拿 5 费牌立打、后期冲公国；缺点贵且与金币竞争",
+        points: [
+          "<strong>效果：</strong>获得一张价格不超过 <code>5 费</code> 的牌加入手牌；将一张任意手牌置于牌堆顶。",
+          "<strong>评价：</strong>标准包第二版唯一 6 费行动牌（相比一版极其糟糕的 6 费卡，二版将其重塑为设计合理的强卡）。",
+          "<strong>优点：</strong>放回牌堆顶的可以是<strong>任意手牌</strong>；行动点充足时可直接<strong>拿一张 5 费牌（如议事厅）进手立刻打出</strong>；后期几乎无副作用拿公国（Duchy）冲分，还能顺便把手上打不出去的行动牌放回牌堆顶留给下回合。",
+          "<strong>缺点：</strong><strong>6 费太贵</strong>前期难买到，且与同样 6 费的<strong>金币 (Gold)</strong> 直接竞争，自身不加钱又吃行动。"
+        ]
+      }
+    ];
+
+    function renderTable() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const cost = document.getElementById("costFilter").value;
+      const tier = document.getElementById("tierFilter").value;
+      const tbody = document.getElementById("cardTableBody");
+      const filtered = CARDS.filter(c => {
+        if (cost && String(c.cost) !== cost) return false;
+        if (tier && c.cosine !== tier && c.superkent !== tier) return false;
+        if (q) {
+          const hay = (c.zh + " " + c.en + " " + c.type + " " + c.brief + " " + c.points.join(" ")).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      tbody.innerHTML = filtered.map(c => `
+        <tr>
+          <td><a href="#card-${c.id}"><strong>${c.zh}</strong> <span style="color:var(--text-muted);font-size:12.5px;">${c.en}</span></a></td>
+          <td class="center"><span class="cost-chip">${c.cost} 费</span></td>
+          <td style="white-space:nowrap;">${c.type}</td>
+          <td class="center"><span class="tier tier-${c.cosine}">${c.cosine}</span></td>
+          <td class="center"><span class="tier tier-${c.superkent}">${c.superkent}</span></td>
+          <td>${c.brief}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="6" class="center" style="color:var(--text-muted);padding:20px;">没有匹配的卡牌</td></tr>`;
+    }
+
+    function renderDetails() {
+      const groups = ["starter", "2cost", "3cost", "4cost", "5cost", "6cost"];
+      groups.forEach(g => {
+        const el = document.getElementById("cards-" + g);
+        el.innerHTML = CARDS.filter(c => c.group === g).map((c) => `
+          <article class="card-item" id="card-${c.id}">
+            <div class="card-head">
+              <div class="card-title">
+                <span>${c.zh} / ${c.en}</span>
+                <span class="cost-chip">${c.cost} 费 · ${c.type}</span>
+              </div>
+              <div class="card-tags">
+                <span>Cosine <span class="tier tier-${c.cosine}">${c.cosine}</span></span>
+                <span>Superkent <span class="tier tier-${c.superkent}">${c.superkent}</span></span>
+                <a class="ts-link" href="${VIDEO_BASE}${c.sec}" target="_blank" rel="noopener" title="跳转至 B 站对应时间点">▶ ${c.ts}</a>
+              </div>
+            </div>
+            <ul>${c.points.map(p => `<li>${p}</li>`).join("")}</ul>
+          </article>
+        `).join("");
+      });
+    }
+
+    function openLightbox(src) {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightbox").classList.add("open");
+    }
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeLightbox(); });
+
+    const root = document.documentElement;
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme) {
+      root.setAttribute("data-theme", savedTheme);
+    } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      root.setAttribute("data-theme", "dark");
+    }
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      localStorage.setItem("theme", next);
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderTable);
+    document.getElementById("costFilter").addEventListener("change", renderTable);
+    document.getElementById("tierFilter").addEventListener("change", renderTable);
+
+    renderTable();
+    renderDetails();
+  </script>
+</body>
+</html>
