@@ -52,17 +52,7 @@
 
 两位主讲人在**互相完全没有串通**的情况下各自独立排出了 26 张卡的 Tier List（同梯队内未强调严格左右顺序，下表仍按画面从左到右列出）。
 
-### 1. 原视频榜单截图
-
-**Cosine 的标准包第二版 Tier List：**
-
-![Cosine 的标准包第二版 Tier List](./images/cosine_tierlist.png)
-
-**Superkent 的标准包第二版 Tier List：**
-
-![Superkent 的标准包第二版 Tier List](./images/superkent_tierlist.png)
-
-### 2. 梯队明细对照
+### 1. 梯队明细对照
 
 | 梯队 | Cosine（偏 1v1 / 竞技与体验综合） | Superkent（偏基础包上限 / 宽容视角） |
 | :---: | :--- | :--- |
@@ -72,7 +62,7 @@
 | **C** | 工作室 (Workshop)、商人 (Merchant)、先锋 (Harbinger)、护城河 (Moat)、盗猎者 (Poacher)、官员 (Bureaucrat)、地窖 (Cellar) | 艺术家 (Artisan)、钱庄 (Moneylender)、商人 (Merchant)、官员 (Bureaucrat) |
 | **D** | 钱庄 (Moneylender)、矿坑 (Mine)、强盗 (Bandit) | 强盗 (Bandit) |
 
-### 3. 最大共识与核心分歧
+### 2. 最大共识与核心分歧
 
 - **一致认定的唯一真神**：**礼拜堂 (Chapel)** 稳居两人 S 级首位，有它和没它完全是两种游戏体验。
 - **一致痛恨的垫底设计**：**强盗 (Bandit)** 同居 D 级（Superkent 让它独享 D 级，Cosine 直言若有 F 级必放 F 级）。

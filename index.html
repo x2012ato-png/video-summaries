@@ -317,33 +317,6 @@
     #cardTable .col-type { white-space: nowrap; }
     #cardTable .col-brief { min-width: 180px; }
 
-    .tier-images {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 16px;
-      margin: 14px 0 20px;
-    }
-    .tier-img-card {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-    }
-    .tier-img-card figcaption {
-      padding: 9px 14px;
-      font-size: 13.5px;
-      font-weight: 600;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .tier-img-card img {
-      display: block;
-      width: 100%;
-      height: auto;
-      cursor: zoom-in;
-    }
-
     .card-item {
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -399,25 +372,6 @@
       font-size: 14px;
       margin-bottom: 14px;
       color: var(--text-muted);
-    }
-
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.82);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 999;
-      padding: 20px;
-      cursor: zoom-out;
-    }
-    .lightbox.open { display: flex; }
-    .lightbox img {
-      max-width: 96vw;
-      max-height: 92vh;
-      border-radius: 10px;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
     }
 
     footer {
@@ -532,18 +486,7 @@
 
       <section class="panel" id="tierlist">
         <h2>二、两位主播的 Tier List 对比与核心分歧（74:48 – 83:50）</h2>
-        <p style="margin-top:0;color:var(--text-muted);">两位主讲人在互相完全没有串通的情况下独立排出了 26 张卡的榜单（点击图片可放大查看）。</p>
-
-        <div class="tier-images">
-          <figure class="tier-img-card">
-            <img src="./images/cosine_tierlist.png" alt="Cosine 的标准包第二版 Tier List" onclick="openLightbox(this.src)" />
-            <figcaption><span>Cosine 榜单（偏 1v1 / 竞技与体验）</span><span style="font-size:12px;color:var(--text-muted);">点击放大</span></figcaption>
-          </figure>
-          <figure class="tier-img-card">
-            <img src="./images/superkent_tierlist.png" alt="Superkent 的标准包第二版 Tier List" onclick="openLightbox(this.src)" />
-            <figcaption><span>Superkent 榜单（偏上限 / 宽容视角）</span><span style="font-size:12px;color:var(--text-muted);">点击放大</span></figcaption>
-          </figure>
-        </div>
+        <p style="margin-top:0;color:var(--text-muted);">两位主讲人在互相完全没有串通的情况下独立排出了 26 张卡的榜单。</p>
 
         <div class="table-wrap">
           <table>
@@ -643,10 +586,6 @@
         整理自 Bilibili 视频 <a href="https://www.bilibili.com/video/BV1sY411E7UW/" target="_blank" rel="noopener">BV1sY411E7UW</a>（Super_Courtyard） · 托管于 GitHub Pages
       </footer>
     </main>
-  </div>
-
-  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-    <img id="lightboxImg" src="" alt="放大预览" />
   </div>
 
   <script>
@@ -954,14 +893,6 @@
       });
     }
 
-    function openLightbox(src) {
-      document.getElementById("lightboxImg").src = src;
-      document.getElementById("lightbox").classList.add("open");
-    }
-    function closeLightbox() {
-      document.getElementById("lightbox").classList.remove("open");
-    }
-
     const drawer = document.getElementById("drawer");
     const backdrop = document.getElementById("drawerBackdrop");
     let drawerOpen = false;
@@ -989,7 +920,6 @@
 
     document.addEventListener("touchstart", e => {
       if (e.touches.length !== 1) return;
-      if (document.getElementById("lightbox").classList.contains("open")) return;
       const t = e.touches[0];
       touchStartX = t.clientX;
       touchStartY = t.clientY;
@@ -1070,10 +1000,7 @@
     }, { passive: true });
 
     document.addEventListener("keydown", e => {
-      if (e.key === "Escape") {
-        closeLightbox();
-        if (drawerOpen) setDrawer(false);
-      }
+      if (e.key === "Escape" && drawerOpen) setDrawer(false);
     });
 
     const root = document.documentElement;
