@@ -58,89 +58,138 @@
       border: 1px solid var(--border);
     }
     .layout {
-      max-width: 1220px;
+      max-width: 980px;
       margin: 0 auto;
-      display: grid;
-      grid-template-columns: 240px minmax(0, 1fr);
-      gap: 28px;
-      padding: 24px 20px 64px;
+      padding: 16px 18px 64px;
     }
-    .sidebar {
-      position: sticky;
-      top: 20px;
-      align-self: start;
-      background: var(--surface);
+    .page-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 14px;
+      padding: 4px 2px;
+    }
+    .menu-btn {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px 16px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
       box-shadow: var(--shadow);
-      max-height: calc(100vh - 40px);
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .menu-btn:hover { border-color: var(--accent); background: var(--surface-alt); }
+    .page-header h1 {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+      z-index: 890;
+    }
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .drawer-backdrop.dragging { transition: none; }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 272px;
+      max-width: 82vw;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      box-shadow: 4px 0 24px rgba(0, 0, 0, 0.18);
+      transform: translateX(-100%);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 900;
+      display: flex;
+      flex-direction: column;
+      padding: 18px 16px;
+      touch-action: pan-y;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer.dragging { transition: none; }
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .drawer-head h3 {
+      margin: 0;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      color: var(--text);
+    }
+    .drawer-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 15px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .drawer-body {
+      flex: 1;
       overflow-y: auto;
     }
-    .sidebar h3 {
-      margin: 0 0 10px;
-      font-size: 13px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-    }
-    .toc { list-style: none; padding: 0; margin: 0; font-size: 14px; }
+    .toc { list-style: none; padding: 0; margin: 0; font-size: 14.5px; }
     .toc li { margin: 4px 0; }
     .toc a {
       display: block;
-      padding: 4px 8px;
-      border-radius: 7px;
+      padding: 6px 10px;
+      border-radius: 8px;
       color: var(--text-muted);
       transition: background 0.15s, color 0.15s;
     }
     .toc a:hover { background: var(--surface-alt); color: var(--text); text-decoration: none; }
-    .toc .sub { padding-left: 18px; font-size: 13px; }
-
-    .main { min-width: 0; }
-    .hero {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 28px 30px;
-      box-shadow: var(--shadow);
-      margin-bottom: 24px;
-    }
-    .hero-top {
+    .toc .sub { padding-left: 22px; font-size: 13.5px; }
+    .drawer-footer {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
+      flex-direction: column;
+      gap: 8px;
     }
-    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 12.5px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 500;
-    }
-    .hero h1 {
-      margin: 0 0 12px;
-      font-size: 26px;
-      line-height: 1.35;
-      letter-spacing: -0.01em;
-    }
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
     .btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
-      padding: 7px 14px;
+      padding: 7px 12px;
       border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--surface-alt);
       color: var(--text);
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 500;
       cursor: pointer;
       transition: border-color 0.15s, background 0.15s;
@@ -152,31 +201,14 @@
       border-color: var(--accent);
     }
     .btn-primary:hover { opacity: 0.92; color: #fff; }
+    .drawer-hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 2px;
+    }
 
-    .meta-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 12px;
-      margin-top: 18px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
-      font-size: 14px;
-    }
-    .meta-box {
-      background: var(--surface-alt);
-      border-radius: 10px;
-      padding: 12px 14px;
-    }
-    .meta-box strong { display: block; margin-bottom: 4px; font-size: 13.5px; }
-
-    .callout {
-      margin-top: 16px;
-      padding: 13px 16px;
-      border-left: 4px solid var(--accent);
-      background: var(--accent-soft);
-      border-radius: 0 10px 10px 0;
-      font-size: 14px;
-    }
+    .main { min-width: 0; }
 
     section.panel {
       background: var(--surface);
@@ -396,10 +428,11 @@
     }
 
     @media (max-width: 900px) {
-      .layout { grid-template-columns: 1fr; padding: 14px 10px 48px; }
-      .sidebar { position: static; max-height: none; }
-      .hero, section.panel { padding: 16px 12px; }
-      .hero h1 { font-size: 21px; }
+      .layout { padding: 12px 10px 48px; }
+      .page-header { gap: 10px; margin-bottom: 10px; }
+      .page-header h1 { font-size: 17.5px; }
+      .menu-btn { width: 34px; height: 34px; font-size: 16px; }
+      section.panel { padding: 14px 10px; border-radius: 12px; }
       table { font-size: 13px; }
       th, td { padding: 6px 4px; }
       th { font-size: 11.5px; }
@@ -424,9 +457,13 @@
   </style>
 </head>
 <body>
-  <div class="layout">
-    <aside class="sidebar">
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-head">
       <h3>目录导航</h3>
+      <button class="drawer-close" id="drawerClose" type="button" aria-label="关闭目录">✕</button>
+    </div>
+    <div class="drawer-body">
       <ul class="toc">
         <li><a href="#overview">一、全 26 卡速查总表</a></li>
         <li><a href="#tierlist">二、双主播 Tier List 对比</a></li>
@@ -439,40 +476,20 @@
         <li><a href="#ch-6cost" class="sub">章节 7：6 费</a></li>
         <li><a href="#conclusion">四、整体总结与后续预告</a></li>
       </ul>
-    </aside>
+    </div>
+    <div class="drawer-footer">
+      <a class="btn btn-primary" href="https://www.bilibili.com/video/BV1sY411E7UW/" target="_blank" rel="noopener">▶ 打开 B 站原视频</a>
+      <a class="btn" href="./README.md" target="_blank" rel="noopener">📄 查看 Markdown 原文</a>
+      <button class="btn" id="themeToggle" type="button">🌓 切换深色/浅色</button>
+      <div class="drawer-hint">右滑呼出 · 左滑收回</div>
+    </div>
+  </aside>
 
+  <div class="layout">
     <main class="main">
-      <header class="hero">
-        <div class="badge-row">
-          <span class="pill">桌游 Dominion / 皇舆争霸</span>
-          <span class="pill">标准包第二版 · 26 张全卡</span>
-          <span class="pill">时长 86:38</span>
-        </div>
+      <header class="page-header">
+        <button class="menu-btn" id="drawerToggle" type="button" aria-label="打开目录导航">☰</button>
         <h1>《皇舆争霸（Dominion）标准包第二版全卡牌介绍》完整文字总结</h1>
-        <div class="actions">
-          <a class="btn btn-primary" href="https://www.bilibili.com/video/BV1sY411E7UW/" target="_blank" rel="noopener">▶ 打开 B 站原视频</a>
-          <a class="btn" href="./README.md" target="_blank" rel="noopener">📄 查看 Markdown 原文</a>
-          <button class="btn" id="themeToggle" type="button">🌓 切换深色/浅色</button>
-        </div>
-
-        <div class="meta-grid">
-          <div class="meta-box">
-            <strong>UP主与发布信息</strong>
-            Super_Courtyard（2022-04-10）· BV1sY411E7UW
-          </div>
-          <div class="meta-box">
-            <strong>Cosine（主讲 · 1v1 视角）</strong>
-            入坑约 6 年，dominion.online 上千局双人局经验，评价严谨、偏全扩竞技。
-          </div>
-          <div class="meta-box">
-            <strong>Superkent（搭档 · 多人局视角）</strong>
-            dominion.games 主打 3–4 人 PVP，评价更宽容、看重单卡上限与基础包体验。
-          </div>
-        </div>
-
-        <div class="callout">
-          <strong>评测前提：</strong>本视频不是规则教学，而是带有强烈个人主观色彩的卡牌强度与体验评测。评价主要立足于<strong>标准包（第二版）环境</strong>，并结合后续拓展包机制（如放逐 Exile、减费光环、Upgrade 等）及双人/多人局差异进行延伸。点击任意卡牌的时间戳可直接跳转至 B 站对应时间点。
-        </div>
       </header>
 
       <section class="panel" id="overview">
@@ -944,7 +961,120 @@
     function closeLightbox() {
       document.getElementById("lightbox").classList.remove("open");
     }
-    document.addEventListener("keydown", e => { if (e.key === "Escape") closeLightbox(); });
+
+    const drawer = document.getElementById("drawer");
+    const backdrop = document.getElementById("drawerBackdrop");
+    let drawerOpen = false;
+
+    function setDrawer(open) {
+      drawerOpen = open;
+      drawer.classList.remove("dragging");
+      backdrop.classList.remove("dragging");
+      drawer.style.transform = "";
+      backdrop.style.opacity = "";
+      drawer.classList.toggle("open", open);
+      backdrop.classList.toggle("open", open);
+      drawer.setAttribute("aria-hidden", String(!open));
+      document.body.style.overflow = open ? "hidden" : "";
+    }
+
+    document.getElementById("drawerToggle").addEventListener("click", () => setDrawer(!drawerOpen));
+    document.getElementById("drawerClose").addEventListener("click", () => setDrawer(false));
+    backdrop.addEventListener("click", () => setDrawer(false));
+    drawer.querySelectorAll(".toc a").forEach(a => a.addEventListener("click", () => setDrawer(false)));
+
+    let touchStartX = 0, touchStartY = 0, touchStartTime = 0;
+    let swipeMode = null; // "opening" | "closing" | null
+    let canSwipeOpen = false;
+
+    document.addEventListener("touchstart", e => {
+      if (e.touches.length !== 1) return;
+      if (document.getElementById("lightbox").classList.contains("open")) return;
+      const t = e.touches[0];
+      touchStartX = t.clientX;
+      touchStartY = t.clientY;
+      touchStartTime = Date.now();
+      swipeMode = null;
+
+      if (!drawerOpen) {
+        const scrollWrap = e.target.closest(".table-wrap");
+        const tableScrolledRight = scrollWrap && scrollWrap.scrollLeft > 2;
+        canSwipeOpen = touchStartX <= 36 || !tableScrolledRight;
+      } else {
+        canSwipeOpen = false;
+      }
+    }, { passive: true });
+
+    document.addEventListener("touchmove", e => {
+      if (e.touches.length !== 1) return;
+      const t = e.touches[0];
+      const dx = t.clientX - touchStartX;
+      const dy = t.clientY - touchStartY;
+      const w = drawer.offsetWidth || 272;
+
+      if (!swipeMode) {
+        if (Math.abs(dx) < 12) return;
+        if (Math.abs(dx) <= Math.abs(dy) * 1.25) {
+          swipeMode = "ignore";
+          return;
+        }
+        if (!drawerOpen && canSwipeOpen && dx > 0) {
+          swipeMode = "opening";
+          drawer.classList.add("dragging");
+          backdrop.classList.add("dragging");
+        } else if (drawerOpen && dx < 0) {
+          swipeMode = "closing";
+          drawer.classList.add("dragging");
+          backdrop.classList.add("dragging");
+        } else {
+          swipeMode = "ignore";
+          return;
+        }
+      }
+
+      if (swipeMode === "opening") {
+        const clamped = Math.max(0, Math.min(w, dx));
+        drawer.style.transform = `translateX(${clamped - w}px)`;
+        backdrop.style.opacity = String(clamped / w);
+      } else if (swipeMode === "closing") {
+        const clamped = Math.min(0, Math.max(-w, dx));
+        drawer.style.transform = `translateX(${clamped}px)`;
+        backdrop.style.opacity = String(1 + clamped / w);
+      }
+    }, { passive: true });
+
+    document.addEventListener("touchend", e => {
+      if (swipeMode !== "opening" && swipeMode !== "closing") {
+        swipeMode = null;
+        return;
+      }
+      const t = e.changedTouches[0];
+      const dx = t.clientX - touchStartX;
+      const dt = Math.max(1, Date.now() - touchStartTime);
+      const velocity = Math.abs(dx) / dt;
+      const w = drawer.offsetWidth || 272;
+
+      if (swipeMode === "opening") {
+        setDrawer(dx > Math.min(72, w * 0.28) || (dx > 32 && velocity > 0.32));
+      } else if (swipeMode === "closing") {
+        setDrawer(!(dx < -Math.min(64, w * 0.25) || (dx < -28 && velocity > 0.32)));
+      }
+      swipeMode = null;
+    }, { passive: true });
+
+    document.addEventListener("touchcancel", () => {
+      if (swipeMode === "opening" || swipeMode === "closing") {
+        setDrawer(drawerOpen);
+      }
+      swipeMode = null;
+    }, { passive: true });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        closeLightbox();
+        if (drawerOpen) setDrawer(false);
+      }
+    });
 
     const root = document.documentElement;
     const savedTheme = localStorage.getItem("theme");
